@@ -20,6 +20,10 @@
                                 <div class="card shadow-lg border-0 rounded-lg mt-5">
                                     <div class="card-header"><h3 class="text-center font-weight-light my-4">Login</h3></div>
                                     <div class="card-body">
+                                        @if (session('error'))
+                                            <div class="alert alert-danger">{{ session('error') }}</div>
+                                        @endif
+
                                         <form method="POST" action="{{ route('login') }}">
                                             @csrf
                                             
@@ -40,6 +44,13 @@
                                                 <button type="submit" class="btn btn-primary w-100">Login</button>
                                             </div>
                                         </form>
+
+                                        <hr>
+
+                                        <a href="{{ route('google.redirect') }}" class="btn btn-outline-dark w-100 d-flex align-items-center justify-content-center gap-2">
+                                            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" width="20" alt="Google">
+                                            Login dengan Google
+                                        </a>
                                     </div>
                                 </div>
                             </div>

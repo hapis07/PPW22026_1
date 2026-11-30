@@ -11,6 +11,23 @@
         </div>
     @endif
 
+    @if(Auth::check() && Auth::user()->isAdmin() && Auth::user()->unreadNotifications->count() > 0)
+        <div class="alert alert-info d-flex justify-content-between align-items-center shadow-sm">
+            <div>
+                <strong>Notifikasi Baru:</strong>
+                <ul class="mb-0 mt-1">
+                    @foreach(Auth::user()->unreadNotifications as $notif)
+                        <li>{{ $notif->data['pesan'] }} <small class="text-muted">({{ $notif->created_at->diffForHumans() }})</small></li>
+                    @endforeach
+                </ul>
+            </div>
+            <form action="{{ route('notifikasi.baca') }}" method="POST">
+                @csrf
+                <button type="submit" class="btn btn-sm btn-primary">Tandai semua dibaca</button>
+            </form>
+        </div>
+    @endif
+
     <div class="row mb-4">
         <div class="col-xl-3 col-md-6">
             <div class="card bg-primary text-white mb-4 shadow-sm">

@@ -16,7 +16,6 @@
                 </ul>
             @endif
 
-            <!-- PASTIKAN ADA enctype="multipart/form-data" -->
             <form action="{{ route('iuran.update', $iuran->id_iuran) }}" method="POST" enctype="multipart/form-data">
                 @csrf
                 

@@ -15,7 +15,7 @@
     </head>
     <body class="sb-nav-fixed">
         <nav class="sb-topnav navbar navbar-expand navbar-dark bg-dark">
-            <a class="navbar-brand ps-3" href="index.html">Data Iuran</a>
+            <a class="navbar-brand ps-3" href="{{ url('/iuran') }}">Data Iuran</a>
             <button class="btn btn-link btn-sm order-1 order-lg-0 me-4 me-lg-0" id="sidebarToggle" href="#!"><i class="fas fa-bars"></i></button>
             
             <form class="d-none d-md-inline-block form-inline ms-auto me-0 me-md-3 my-2 my-md-0">
@@ -59,7 +59,7 @@
                             <!-- Menu Navigasi Galeri Kegiatan 17-an -->
                             <a class="nav-link {{ request()->is('galeri*') ? 'active' : '' }}" href="{{ route('galeri.index') }}">
                                 <div class="sb-nav-link-icon"><i class="fas fa-images"></i></div>
-                               Galeri Bukti Pembayaran
+                                Galeri Bukti Pembayaran
                             </a>
 
                             @if(Auth::check() && Auth::user()->level == 'admin')
@@ -73,7 +73,12 @@
                     </div>
                     <div class="sb-sidenav-footer">
                         <div class="small">Login sebagai:</div>
-                        {{ Auth::user()->name ?? 'Guest' }} ({{ Auth::user()->level ?? '-' }})
+                        <div class="d-flex align-items-center mt-1">
+                            @if(Auth::check() && Auth::user()->avatar)
+                                <img src="{{ Auth::user()->avatar }}" class="rounded-circle me-2" width="28" height="28" alt="Avatar" referrerpolicy="no-referrer">
+                            @endif
+                            <span>{{ Auth::user()->name ?? 'Guest' }} ({{ Auth::user()->level ?? '-' }})</span>
+                        </div>
                     </div>
                 </nav>
             </div>
